@@ -1,0 +1,283 @@
+:root {
+  --primary-color: #0f5132;       
+  --secondary-color: #198754;     
+  --secondary-hover: #146c43;   
+  --accent-color: #d1e7dd;        
+  --bg-body: #f8f9fa;            
+  --bg-card: #ffffff;             
+  --text-main: #212529;         
+  --text-muted: #495057;          
+  --danger-color: #dc3545;       
+  --danger-hover: #bb2d3b;       
+  --border-radius: 8px;          
+  --transition-fast: all 0.2s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-body);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.formulario {
+  background-color: var(--bg-card);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid var(--secondary-color); /* Detalhe em verde no topo */
+}
+
+.formulario input {
+  padding: 12px 14px;
+  border: 1px solid #ced4da;
+  border-radius: var(--border-radius);
+  font-size: 15px;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.formulario input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.25);
+}
+
+.formulario button {
+  padding: 14px;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: var(--transition-fast);
+  margin-top: 5px;
+}
+
+.formulario button:hover {
+  background-color: var(--secondary-hover);
+}
+
+.lista {
+  margin-top: 45px;
+}
+
+.lista h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--primary-color);
+  font-size: 1.6rem;
+  position: relative;
+}
+
+@media (min-width: 650px) {
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .lista h2 {
+    grid-column: span 2; 
+  }
+}
+
+
+.card {
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--primary-color);
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 6px;
+}
+
+.card p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.card p strong {
+  color: var(--text-main);
+}
+
+.btnExcluir {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: transparent;
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition-fast);
+  width: 100%;
+}
+
+.btnExcluir:hover {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+
+
+.card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  padding: 22px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  transition: all .3s ease;
+  animation: fadeIn .5s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #198754,
+    #20c997
+  );
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(25,135,84,.2);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #198754,
+    #20c997
+  );
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(25,135,84,.3);
+}
+
+.card h3 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.rmBadge {
+  display: inline-block;
+  margin-top: 5px;
+  background: #d1e7dd;
+  color: #0f5132;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cardBody {
+  margin-top: 10px;
+}
+
+.cardBody p {
+  background: #f8f9fa;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.btnExcluir {
+  margin-top: 15px;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    #dc3545,
+    #ff4d5a
+  );
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.btnExcluir:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(220,53,69,.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
